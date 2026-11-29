@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b0f">
+<title>VAIBHAV HEADSHOT PRO</title>
+<style>
+:root{color-scheme:dark;--red:#ff3434;--bg:#0b0b0f;--panel:#17171e;--muted:#a6a6b2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#351015 0,#0b0b0f 48%);font-family:system-ui,Arial;color:#fff}
+.wrap{max-width:560px;margin:auto;padding:22px 16px 40px}
+header{text-align:center;padding:24px 8px 18px} .logo{font-size:13px;letter-spacing:4px;color:#ff7777}
+h1{font-size:30px;line-height:1.1;margin:10px 0;color:#fff}h1 span{color:var(--red)}
+.sub{color:var(--muted);font-size:13px}
+.card{background:linear-gradient(145deg,#1c1c25,#121218);border:1px solid #34343d;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 12px 30px #0005}
+h2{font-size:17px;margin:0 0 15px}.setting{margin:17px 0}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.val{color:#ff6868;font-weight:800;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--red);margin-top:12px}
+.note{font-size:12px;color:var(--muted);line-height:1.5}
+button{width:100%;border:0;border-radius:12px;padding:14px;background:var(--red);color:white;font-weight:800;font-size:15px;margin-top:8px}
+.secondary{background:#292932;border:1px solid #454550}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:#22222b;border-radius:12px;padding:13px;text-align:center}.tile b{display:block;font-size:20px;color:#ff7777}.tile small{color:var(--muted)}
+footer{text-align:center;color:#858590;font-size:11px;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo">MOBILE TRAINING TOOL</div><h1>VAIBHAV <span>HEADSHOT</span> PRO</h1><div class="sub">FREE FIRE MAX • PRACTICE SETTINGS</div></header>
+<div class="card">
+<h2>🎯 Sensitivity Settings</h2>
+<div id="sens"></div>
+<button onclick="resetAll()">Reset recommended starting values</button>
+</div>
+<div class="card">
+<h2>🔥 Fire Button Setup</h2>
+<div class="setting"><div class="top"><label for="fire">Fire Button Size</label><span class="val" id="fireVal">52%</span></div><input id="fire" type="range" min="30" max="100" value="52" oninput="fireVal.textContent=this.value+'%'"></div>
+<div class="setting"><div class="top"><label for="opacity">Button Opacity</label><span class="val" id="opacityVal">100%</span></div><input id="opacity" type="range" min="20" max="100" value="100" oninput="opacityVal.textContent=this.value+'%'"></div>
+<p class="note">हे HUD साठी मार्गदर्शक मूल्य आहे. प्रत्यक्ष बटणाचा आकार आणि जागा गेमच्या HUD Customization मध्ये सेट करा.</p>
+</div>
+<div class="card">
+<h2>📱 Practice Checklist</h2>
+<div class="grid"><div class="tile"><b>10 min</b><small>Training ground warm-up</small></div><div class="tile"><b>3 rounds</b><small>Drag practice</small></div><div class="tile"><b>2 fingers</b><small>Comfortable grip</small></div><div class="tile"><b>Adjust</b><small>One setting at a time</small></div></div>
+</div>
+<div class="card"><h2>ℹ️ Important</h2><p class="note">हे स्वतंत्र training/settings guide आहे. हे Free Fire MAX मध्ये बदल करत नाही, auto-headshot देत नाही आणि game files किंवा account ला access करत नाही. Sensitivity ही वैयक्तिक पसंतीनुसार बदलू शकते.</p></div>
+<footer>VAIBHAV HEADSHOT PRO • Independent practice guide</footer>
+</div>
+<script>
+const defaults=[["General",95],["Red Dot",90],["2X Scope",85],["4X Scope",80],["Sniper Scope",50],["Free Look",75]];
+const host=document.getElementById("sens");
+function render(){host.innerHTML="";defaults.forEach(([name,value],i)=>{let d=document.createElement("div");d.className="setting";d.innerHTML=`<div class="top"><label>${name}</label><span class="val" id="v${i}">${value}</span></div><input type="range" min="0" max="200" value="${value}" id="s${i}">`;host.appendChild(d);d.querySelector("input").addEventListener("input",e=>document.getElementById("v"+i).textContent=e.target.value);});}
+function resetAll(){defaults.forEach((x,i)=>{document.getElementById("s"+i).value=x[1];document.getElementById("v"+i).textContent=x[1]});document.getElementById("fire").value=52;document.getElementById("fireVal").textContent="52%";document.getElementById("opacity").value=100;document.getElementById("opacityVal").textContent="100%";}
+render();
+</script>
+</body></html>
